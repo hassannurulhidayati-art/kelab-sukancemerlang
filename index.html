@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelab Sukan Cemerlang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🏆 Kelab Sukan Cemerlang</div>
+    <nav>
+        <a onclick="tukarHalaman('utama', this)" class="active">Utama</a>
+        <a onclick="tukarHalaman('tentang', this)">Tentang</a>
+        <a onclick="tukarHalaman('sukan', this)">Sukan</a>
+        <a onclick="tukarHalaman('galeri', this)">Galeri</a>
+        <a onclick="tukarHalaman('hubungi', this)">Hubungi</a>
+    </nav>
+</header>
+
+<main>
+    <div id="page-utama" class="page-section active-page">
+        <section class="hero">
+            <h1>Kelab Sukan Cemerlang</h1>
+            <p>Membentuk Pelajar Aktif, Sihat dan Berdaya Saing</p>
+            <button class="hero-btn" onclick="tukarHalaman('pendaftaran')">Sertai Sekarang</button>
+        </section>
+
+        <section>
+            <h2 class="title">Statistik Kelab</h2>
+            <div class="stats">
+                <div class="box"><h3>500+</h3><p>Ahli Aktif</p></div>
+                <div class="box"><h3>20</h3><p>Jurulatih</p></div>
+                <div class="box"><h3>15</h3><p>Acara Tahunan</p></div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="title">Countdown Kejohanan Sukan</h2>
+            <div id="countdown" class="countdown"></div>
+        </section>
+
+        <section>
+            <h2 class="title">Tetapan Paparan</h2>
+            <button class="dark-btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+        </section>
+    </div>
+
+    <div id="page-tentang" class="page-section">
+        <section>
+            <h2 class="title">Tentang Kami</h2>
+            <div class="about">
+                Kelab Sukan Cemerlang ditubuhkan untuk menggalakkan penglibatan pelajar dalam aktiviti sukan serta membentuk semangat kerjasama, disiplin dan gaya hidup sihat. Pelbagai program dan pertandingan dianjurkan sepanjang tahun.
+            </div>
+        </section>
+    </div>
+
+    <div id="page-sukan" class="page-section">
+        <section>
+            <h2 class="title">Sukan Popular</h2>
+            <div class="cards">
+                <div class="card"><h3>⚽ Bola Sepak</h3><p>Latihan mingguan dan kejohanan tahunan.</p></div>
+                <div class="card"><h3>🏸 Badminton</h3><p>Pertandingan antara pelajar setiap semester.</p></div>
+                <div class="card"><h3>🏃 Larian</h3><p>Program kecergasan dan larian amal.</p></div>
+            </div>
+
+            <h2 class="title" style="margin-top: 40px;">Jadual Latihan Mingguan</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Jenis Sukan</th>
+                            <th>Hari</th>
+                            <th>Masa</th>
+                            <th>Tempat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>⚽ Bola Sepak</td>
+                            <td>Selasa & Khamis</td>
+                            <td>5:00 PM - 7:00 PM</td>
+                            <td>Padang Utama A</td>
+                        </tr>
+                        <tr>
+                            <td>🏸 Badminton</td>
+                            <td>Rabu</td>
+                            <td>8:00 PM - 10:00 PM</td>
+                            <td>Dewan Serbaguna</td>
+                        </tr>
+                        <tr>
+                            <td>🏃 Larian</td>
+                            <td>Sabtu</td>
+                            <td>7:30 AM - 9:30 AM</td>
+                            <td>Trek Sukan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <div id="page-galeri" class="page-section">
+        <section>
+            <h2 class="title">Galeri Aktiviti</h2>
+            <div class="gallery">
+                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80">
+                <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=80">
+                <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80">
+            </div>
+        </section>
+    </div>
+
+    <div id="page-hubungi" class="page-section">
+        <section>
+            <h2 class="title">Hubungi Kami</h2>
+            <div class="contact">
+                <form onsubmit="alert('Mesej berjaya dihantar!'); return false;">
+                    <input type="text" placeholder="Nama" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea rows="5" placeholder="Mesej" required></textarea>
+                    <button type="submit">Hantar</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div id="page-pendaftaran" class="page-section">
+        <section>
+            <h2 class="title">Borang Pendaftaran Ahli</h2>
+            <div class="box-form">
+                <form onsubmit="alert('Pendaftaran berjaya dihantar!'); tukarHalaman('utama'); return false;">
+                    <input type="text" placeholder="Nama Penuh" required>
+                    <input type="text" placeholder="Nombor Matrik / ID Pelajar" required>
+                    <select required>
+                        <option value="">Pilih Sukan Diminati</option>
+                        <option>Bola Sepak</option>
+                        <option>Badminton</option>
+                        <option>Larian</option>
+                    </select>
+                    <button type="submit">Hantar Pendaftaran</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 Kelab Sukan Cemerlang | Projek Amali Web Design</p>
+    <div class="footer-socials">
+        <a href="#">Instagram</a> | 
+        <a href="#">Facebook</a> | 
+        <a href="#">TikTok</a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
